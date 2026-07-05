@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# Local dev/test environment for API tests
+# Usage:
+#   docker compose up test-runner          — run all tests
+#   docker compose up test-smoke           — smoke tests only
+# ---------------------------------------------------------------------------
+
+services:
+  test-runner:
+    build: .
+    volumes:
+      - ./allure-results:/app/allure-results
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+
+  test-smoke:
+    build: .
+    volumes:
+      - ./allure-results:/app/allure-results
+    command: >
+      pytest -m smoke
+        --alluredir=/app/allure-results
+        -v --tb=short
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+
+  test-negative:
+    build: .
+    volumes:
+      - ./allure-results:/app/allure-results
+    command: >
+      pytest -m negative
+        --alluredir=/app/allure-results
+        -v --tb=short
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1

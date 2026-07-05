@@ -1,0 +1,5 @@
+firstname,lastname,totalprice,depositpaid,additionalneeds,should_create,description
+Jan,Novak,150,true,Breakfast,true,Standard booking
+Marie,Svobodova,500,false,,true,No additional needs
+O,K,1,true,X,true,Minimal valid data
+LongFirstNameTestingBoundary,LongLastNameTestingBoundary,99999,true,Very long additional needs string for boundary testing,true,Boundary values

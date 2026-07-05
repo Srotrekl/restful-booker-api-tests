@@ -1,0 +1,66 @@
+{
+  "auth_credentials": [
+    {
+      "username": "admin",
+      "password": "password123",
+      "expected_result": "success",
+      "description": "Valid admin credentials"
+    },
+    {
+      "username": "admin",
+      "password": "wrongpassword",
+      "expected_result": "bad_credentials",
+      "description": "Wrong password"
+    },
+    {
+      "username": "",
+      "password": "password123",
+      "expected_result": "bad_credentials",
+      "description": "Empty username"
+    },
+    {
+      "username": "admin",
+      "password": "",
+      "expected_result": "bad_credentials",
+      "description": "Empty password"
+    },
+    {
+      "username": "nonexistent_user",
+      "password": "password123",
+      "expected_result": "bad_credentials",
+      "description": "Non-existent user"
+    },
+    {
+      "username": "",
+      "password": "",
+      "expected_result": "bad_credentials",
+      "description": "Both fields empty"
+    }
+  ],
+  "valid_bookings": [
+    {
+      "firstname": "Jan",
+      "lastname": "Novak",
+      "totalprice": 150,
+      "depositpaid": true,
+      "additionalneeds": "Breakfast",
+      "description": "Standard booking with breakfast"
+    },
+    {
+      "firstname": "Marie",
+      "lastname": "Svobodova",
+      "totalprice": 0,
+      "depositpaid": false,
+      "additionalneeds": null,
+      "description": "Zero price, no deposit, no extras"
+    },
+    {
+      "firstname": "A",
+      "lastname": "B",
+      "totalprice": 99999,
+      "depositpaid": true,
+      "additionalneeds": "Late checkout, extra towels, airport transfer",
+      "description": "Short names, high price, long additional needs"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# ---------------------------------------------------------------------------
+# CI-optimized compose — no volume mounts, ephemeral
+# Usage: docker compose -f docker-compose.ci.yml up --abort-on-container-exit
+# ---------------------------------------------------------------------------
+
+services:
+  test-runner:
+    build: .
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - CI=true

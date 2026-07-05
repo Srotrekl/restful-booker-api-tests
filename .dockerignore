@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+.pytest_cache
+allure-results
+allure-report
+report.html
+.git
+.github
+.venv
+venv
+.idea
+.vscode
+*.md
+!requirements.txt
