@@ -7,7 +7,6 @@ from services.booking_service import BookingService
 
 @allure.feature("Authentication")
 class TestAuthentication:
-
     @allure.story("Valid credentials")
     @allure.title("POST /auth with valid credentials returns a token")
     @allure.severity(allure.severity_level.BLOCKER)

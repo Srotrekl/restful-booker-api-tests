@@ -19,7 +19,6 @@ _csv_bookings = load_csv("test-data.csv")
 @allure.feature("Booking")
 @allure.suite("Data-Driven")
 class TestBookingCreateDataDriven:
-
     # ------------------------------------------------------------------
     # JSON-driven: valid booking scenarios
     # ------------------------------------------------------------------

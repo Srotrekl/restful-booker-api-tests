@@ -21,10 +21,10 @@ class TestAuthDataDriven:
         ids=[c["description"] for c in _credentials],
     )
     @allure.title("Auth: {cred[description]}")
-    def test_auth_from_json(
-        self, booking_service: BookingService, cred: dict
-    ) -> None:
-        with allure.step(f"POST /auth with '{cred['username']}' / '{cred['password']}'"):
+    def test_auth_from_json(self, booking_service: BookingService, cred: dict) -> None:
+        with allure.step(
+            f"POST /auth with '{cred['username']}' / '{cred['password']}'"
+        ):
             response = booking_service.authenticate(cred["username"], cred["password"])
 
         with allure.step("Assert HTTP 200"):

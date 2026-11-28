@@ -6,7 +6,13 @@
 [![Pydantic v2](https://img.shields.io/badge/pydantic-v2-red.svg)](https://docs.pydantic.dev/)
 [![Allure](https://img.shields.io/badge/report-Allure-orange.svg)](https://allurereport.org/)
 
-A professional API test framework for the [Restful Booker](https://restful-booker.herokuapp.com/apidoc/index.html) API, built with pytest, Pydantic v2, Faker, and Allure reporting.
+An API test framework for the [Restful Booker](https://restful-booker.herokuapp.com/apidoc/index.html) API, built with pytest, Pydantic v2, Faker, and Allure reporting.
+
+---
+
+## Why I built this
+
+API tests are easy to write badly: they repeat raw HTTP calls, share data between runs and only check status codes. I built this project to practise a layered structure with schema validation, generated test data and cleanup, because I want to understand how an API test suite stays readable as it grows.
 
 ---
 
@@ -15,8 +21,8 @@ A professional API test framework for the [Restful Booker](https://restful-booke
 ```
 restful-booker-api-tests/
 ├── .github/workflows/
-│   ├── ci.yml                      # Legacy CI pipeline
-│   └── tests.yml                   # Matrix CI/CD + Allure merge + GH Pages
+│   ├── newman.yml                  # Postman collection run via Newman
+│   └── tests.yml                   # Lint, test matrix, merged Allure report
 ├── tests/
 │   ├── fixtures/                   # External test data (JSON, CSV)
 │   │   ├── test-data.json
@@ -29,7 +35,8 @@ restful-booker-api-tests/
 │   ├── test_booking_create_data_driven.py  # Data-driven create tests
 │   ├── test_booking_read.py
 │   ├── test_booking_update.py
-│   └── test_booking_delete.py
+│   ├── test_booking_delete.py
+│   └── test_muj_prvni.py           # First basic API tests
 ├── services/
 │   └── booking_service.py          # Service Object: all HTTP interactions
 ├── models/
@@ -201,9 +208,11 @@ Push / PR / Nightly cron
           ↓
 ┌─────────────────────────┐
 │   Merge Allure Report   │
-│   Deploy to GH Pages    │
+│   Upload as artifact    │
 └─────────────────────────┘
 ```
+
+A second workflow (`.github/workflows/newman.yml`) runs the Postman collection with Newman on every push and PR.
 
 ---
 
@@ -219,7 +228,7 @@ Push / PR / Nightly cron
 | Partial Update (`PATCH /booking/{id}`) | | ✓ | ✓ | ✓ | |
 | Delete (`DELETE /booking/{id}`) | ✓ | ✓ | ✓ | ✓ | |
 
-**Total: ~48 tests** (35 original + 13 data-driven)
+**Total: 54 tests** (`pytest --collect-only -q`)
 
 ---
 
@@ -249,3 +258,20 @@ Push / PR / Nightly cron
 | allure-pytest | 2.13.5 | Allure report integration |
 | python-dateutil | 2.9.0.post0 | Date arithmetic for edge cases |
 | ruff | 0.9.7 | Linter and formatter |
+
+---
+
+## What I learned
+
+- Restful Booker does not always follow common HTTP conventions: `/ping` and `DELETE` return 201, and a failed login returns 200 with a `reason` field. Assertions have to check the response body, not only the status code.
+- Putting HTTP calls into a service object and validating responses with Pydantic keeps the tests short and makes a changed response shape fail with a clear message.
+- A green pipeline can be misleading. This workflow had `continue-on-error` on the test step, so failing tests would not have failed the build, and an unpinned `ruff` later broke the lint job without any code change.
+
+## How I built it
+
+This is a self-study project built with AI assistance (Claude Code). I designed the test scenarios, gave the instructions, and reviewed and verified the results.
+
+## What I'd improve next
+
+- Tighten the negative and edge case tests that currently accept several status codes (for example 200, 400, 422 or 500). They record behaviour but can hardly fail, so each one should assert the observed behaviour or be marked as a known issue.
+- Run the suite against a local Restful Booker container so results do not depend on the availability and shared data of the public instance.

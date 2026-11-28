@@ -6,7 +6,6 @@ from services.booking_service import BookingService
 
 @allure.feature("Health")
 class TestHealthCheck:
-
     @allure.story("Ping endpoint")
     @allure.title("GET /ping returns 201 Created")
     @allure.severity(allure.severity_level.BLOCKER)

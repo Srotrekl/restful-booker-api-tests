@@ -8,7 +8,6 @@ from services.booking_service import BookingService
 @allure.feature("Booking")
 @allure.story("Read booking")
 class TestReadBooking:
-
     @allure.title("GET /booking returns a list of booking IDs")
     @allure.severity(allure.severity_level.BLOCKER)
     @pytest.mark.smoke

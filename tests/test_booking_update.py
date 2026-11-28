@@ -10,7 +10,6 @@ from utils.data_factory import make_booking, make_booking_raw_dict
 @allure.feature("Booking")
 @allure.story("Update booking")
 class TestUpdateBooking:
-
     # ------------------------------------------------------------------
     # PUT (full update)
     # ------------------------------------------------------------------

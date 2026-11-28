@@ -35,12 +35,16 @@ def make_booking(
 
     needs = None
     if include_additionalneeds:
-        needs = additionalneeds if additionalneeds is not None else f.sentence(nb_words=3)
+        needs = (
+            additionalneeds if additionalneeds is not None else f.sentence(nb_words=3)
+        )
 
     return BookingRequest(
         firstname=firstname or f.first_name(),
         lastname=lastname or f.last_name(),
-        totalprice=totalprice if totalprice is not None else f.random_int(min=50, max=5000),
+        totalprice=totalprice
+        if totalprice is not None
+        else f.random_int(min=50, max=5000),
         depositpaid=depositpaid if depositpaid is not None else f.boolean(),
         bookingdates=BookingDates(checkin=checkin, checkout=checkout),
         additionalneeds=needs,
@@ -59,7 +63,9 @@ def make_partial_booking(
     return PartialBookingRequest(
         firstname=firstname or f.first_name(),
         lastname=lastname or f.last_name(),
-        totalprice=totalprice if totalprice is not None else f.random_int(min=50, max=5000),
+        totalprice=totalprice
+        if totalprice is not None
+        else f.random_int(min=50, max=5000),
     )
 
 

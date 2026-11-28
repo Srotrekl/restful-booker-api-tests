@@ -11,8 +11,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   # ---------------------------------------------------------------------------
@@ -29,7 +27,7 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install ruff
+      - run: pip install ruff==0.9.7
       - run: ruff check . --output-format=github
       - run: ruff format --check .
 
@@ -65,7 +63,6 @@ jobs:
             --alluredir=allure-results \
             -v \
             --tb=short
-        continue-on-error: true
 
       - name: Upload Allure results
         if: always()
@@ -115,11 +112,3 @@ jobs:
           name: allure-report-${{ github.run_number }}
           path: allure-report/
           retention-days: 30
-
-      - name: Deploy report to GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: allure-report
-          destination_dir: allure-report

@@ -24,7 +24,7 @@ Ověření:
 pytest --co    # Vypíše seznam testů BEZ spuštění
 ```
 
-Měl bys vidět **~48 testů**.
+Měl bys vidět **54 testů**.
 
 ---
 
@@ -308,7 +308,7 @@ Při push/PR do `main` nebo `develop` GitHub Actions:
 ## 13. Rychlý checklist
 
 ```
-□  pytest --co                                  → vidím ~48 testů
+□  pytest --co                                  → vidím 54 testů
 □  pytest -m smoke -v                           → smoke testy PASSED
 □  pytest -m regression -v                      → regression PASSED
 □  pytest -m negative -v                        → negative PASSED
@@ -328,12 +328,12 @@ Při push/PR do `main` nebo `develop` GitHub Actions:
 
 | Původně | Teď |
 |---|---|
-| ~35 testů | **~48 testů** (+13 data-driven) |
+| ~35 testů | **54 testů** (včetně data-driven) |
 | 1 CI job (Python 3.12) | **3 CI joby** (Python 3.11, 3.12, 3.13) |
 | Žádný Docker | **Docker + docker-compose** (lokální i CI) |
 | Žádný linting | **Ruff** linter + formátter |
 | Testy jen z kódu | **Data-driven testy** z JSON a CSV |
 | Manuální příkazy | **Makefile** s 17 příkazy |
 | Základní README | **Kompletní README + TESTING_GUIDE** |
-| Allure jen lokálně | **Allure na GitHub Pages** + artifact upload |
+| Allure jen lokálně | **Allure report** jako CI artifact |
 | Žádný .gitignore | **.gitignore** pro čistý repo |

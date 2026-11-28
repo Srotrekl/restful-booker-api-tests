@@ -14,7 +14,6 @@ from utils.data_factory import make_booking, make_booking_raw_dict
 @allure.feature("Booking")
 @allure.story("Create booking")
 class TestCreateBooking:
-
     @allure.title("POST /booking with full valid payload returns 200 and bookingid")
     @allure.severity(allure.severity_level.BLOCKER)
     @pytest.mark.smoke

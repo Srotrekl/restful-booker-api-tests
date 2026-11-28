@@ -8,7 +8,6 @@ from services.booking_service import BookingService
 @allure.feature("Booking")
 @allure.story("Delete booking")
 class TestDeleteBooking:
-
     @allure.title("DELETE /booking/{id} with valid token returns 201")
     @allure.severity(allure.severity_level.BLOCKER)
     @pytest.mark.smoke

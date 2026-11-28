@@ -6,9 +6,6 @@ from models.booking import (
     AuthRequest,
     AuthResponse,
     BookingRequest,
-    CreateBookingResponse,
-    BookingResponse,
-    BookingIdItem,
     PartialBookingRequest,
 )
 
